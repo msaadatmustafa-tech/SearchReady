@@ -1,7 +1,7 @@
 # Contributing to SearchReady
 
-Open an issue with a minimal synthetic example and the result you expected. For new checks, describe the signal, false-positive risk and severity.
+Discuss changes to the report schema, data model or CLI exit codes before opening a pull request. Provide a reproducible example with synthetic data. For rule changes, describe the evidence, likely false positives and expected severity.
 
-Run `python -m unittest discover -s tests -v` from the repository root. For behavior changes, update the relevant README section and add a regression test. Keep the CLI local and dependency-free. Use synthetic data in committed fixtures.
+Run `python -m unittest discover -s tests -v`. When changing the dashboard, run `python tests/browser_smoke.py` after installing the development requirements and Chromium. Keep the standard-library runtime dependency boundary and stable CLI entry points.
 
-Maintainer: Saadat Mustafa (Zari Khan).
+Use GitHub Issues for bugs and feature requests. Use private reporting for vulnerabilities. See [SECURITY.md](SECURITY.md).

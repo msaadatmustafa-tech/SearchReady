@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-product="search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SearchReady | Static HTML SEO and release audit</title>
+<meta name="description" content="Find metadata, linking and indexing regressions in a static HTML build.">
+<meta property="og:title" content="SearchReady">
+<meta property="og:description" content="Find metadata, linking and indexing regressions in a static HTML build.">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Project"><a href="https://github.com/msaadatmustafa-tech/SearchReady">SearchReady on GitHub</a></nav>
+<h1>Audit your site before it ships</h1><p>Find metadata, linking and indexing regressions in a static HTML build.</p>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="setup-title">
+<h2 id="setup-title">Set up an audit</h2>
+<form id="analysis">
+<div id="local-options"><label for="files">Built website folder</label>
+<input id="files" type="file" webkitdirectory multiple required>
+<label for="baseline">Previous report <span>optional</span></label>
+<input id="baseline" type="file" accept=".json,application/json">
+<p class="note">Up to 2,000 HTML files and 30 MB. Inputs stay on your device.</p></div>
+<div id="public-options" hidden><p class="note">This demo loads synthetic sample reports. Launch the local workspace to analyze your own files.</p></div>
+<div class="actions"><button id="run" type="submit">Audit snapshot</button><button id="sample" class="secondary" type="button">Run sample</button></div>
+</form>
+<p id="status" role="status"></p>
+</section>
+<section id="summary" hidden aria-labelledby="summary-title"><h2 id="summary-title">Overview</h2><div id="metrics" class="metrics"></div></section>
+<section id="results" hidden aria-labelledby="results-title"><h2 id="results-title">Audit findings</h2>
+<div class="toolbar">
+<label for="query" class="sr-only">Filter results</label><input id="query" type="search" placeholder="Filter results">
+<label for="category" class="sr-only">Filter by severity</label><select id="category"><option value="">All severities</option><option value="error">Errors</option><option value="warning">Warnings</option><option value="info">Advisories</option></select>
+<button id="csv" type="button" class="secondary">Export CSV</button><button id="json" type="button" class="secondary">Export JSON</button>
+</div>
+<div class="scroll" role="region" aria-label="Audit findings" tabindex="0"><table id="table"><caption class="sr-only">Audit findings</caption><thead><tr></tr></thead><tbody></tbody></table></div>
+<div class="pager"><button id="previous" class="secondary" type="button">Previous</button><span id="count" aria-live="polite"></span><button id="next" class="secondary" type="button">Next</button></div>
+</section>
+<footer>Maintained by Saadat Mustafa (Zari Khan)</footer>
+</main>
+</body>
+</html>

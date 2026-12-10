@@ -1,51 +1,67 @@
 # SearchReady
 
-[![Tests](https://github.com/msaadatmustafa-tech/SearchReady/actions/workflows/tests.yml/badge.svg)](https://github.com/msaadatmustafa-tech/SearchReady/actions/workflows/tests.yml) [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB)](#quick-start) [![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Tests](https://github.com/msaadatmustafa-tech/SearchReady/actions/workflows/tests.yml/badge.svg)](https://github.com/msaadatmustafa-tech/SearchReady/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)](#quick-start)
+[![MIT license](https://img.shields.io/badge/License-MIT-305a46)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/msaadatmustafa-tech/SearchReady)](https://github.com/msaadatmustafa-tech/SearchReady/releases/latest)
 
-**Offline technical SEO checks for static HTML builds.** Run SearchReady after your site build to catch broken metadata, invalid JSON-LD, and accidental `noindex` directives before deployment. Save a baseline to gate new regressions while you fix older findings over time.
+**SearchReady is an offline technical SEO audit and CI release gate for static HTML builds.** Catch broken internal links, missing anchors, accidental `noindex`, and metadata regressions before a deploy. Use a previous report to distinguish new findings from existing issues.
+
+[**Try the interactive sample demo**](https://msaadatmustafa-tech.github.io/SearchReady/) · [Desktop screenshot](docs/screenshots/workspace.png) · [Mobile screenshot](docs/screenshots/workspace-mobile.png)
+
+![SearchReady dashboard showing snapshot totals, severity filters and link findings](docs/screenshots/workspace.png)
 
 ## Quick start
 
-Install Python 3.10 or later and run these commands from the repository root. Windows users can substitute `py` for `python`. The tool uses Python’s standard library and reads local files only.
+Use Python 3.10 or newer. The CLI and local dashboard use the Python standard library.
 
 ```sh
-python searchready.py examples --fail-on warning
-python searchready.py path/to/build --fail-on never --output baseline.json
-python searchready.py path/to/build --baseline baseline.json --fail-on warning --output report.json
+git clone https://github.com/msaadatmustafa-tech/SearchReady.git
+cd SearchReady
+python dashboard.py
 ```
 
-The included example prints this JSON:
+Open `http://127.0.0.1:8765` and select **Run sample**. On Windows, you can also launch `Start-Windows.bat`.
 
-```json
-{
-  "pages": 1,
-  "findings": [],
-  "new_findings": 0
-}
+
+Select the folder your site generator produces, such as `dist`, `public` or `_site`. A prior JSON report is optional. Use severity and text filters to review findings, then export the complete report.
+
+```sh
+python release_audit.py path/to/build --fail-on never --output baseline.json
+python release_audit.py path/to/build --baseline baseline.json --fail-on warning --output current.json
 ```
 
-| Exit code | Meaning |
+Keep the baseline outside generated output. The first command records an accepted snapshot. The second exits with code 1 when a new or escalated finding meets the selected threshold. Invalid input exits with code 2. The original `searchready.py` metadata CLI remains available.
+
+## Checks and limits
+
+| Area | Checks |
 | --- | --- |
-| 0 | The selected gate passed |
-| 1 | A new or escalated finding reached the gate threshold |
-| 2 | Invalid arguments, empty build, or report I/O failure |
+| Page metadata | Titles, descriptions, language, canonicals, robots directives, Open Graph and JSON-LD syntax |
+| Internal navigation | Relative and root-relative HTML links, fragments, duplicate IDs and distinct inbound/outbound page counts |
+| Content signals | Heading gaps, missing alt attributes, viewport, short text and identical normalized text |
+| Release comparison | New, existing and resolved findings with severity escalation and stable evidence keys |
 
-Each finding includes its relative path, rule, severity and suggested remediation. A baseline matches paths and rules and compares severity. Changes in finding details at the same severity stay within the baseline. Review `read-error` findings before adopting a baseline.
+Workspace limits are 2,000 HTML documents, 30 MB of HTML and 100,000 distinct per-page link references. SearchReady reads UTF-8 HTML snapshots. CSS, JavaScript, HTTP headers, dynamic routes, response codes, and external crawl behavior are outside this model.
 
-## What it checks
+## Frequently asked questions
 
-- Missing, multiple or duplicate page titles and descriptions.
-- Missing document language, top-level headings and image alt attributes.
-- Canonical link count and basic absolute HTTP(S) URL validity.
-- Robots and Googlebot `noindex` or `none` directives.
-- JSON-LD syntax and missing Open Graph metadata.
+**Can SearchReady predict Google rankings or AI citations?** The report measures observable snapshot signals. Ranking, indexing, rich-result eligibility and citation decisions require separate evidence.
 
-SearchReady reads UTF-8 `.html` and `.htm` files and skips symlinks. It is designed for generated or exported HTML. Browser-rendered content, robots.txt, response headers, page speed, schema.org vocabulary, indexing eligibility and search or AI rankings require separate checks.
+**Can I use it with an existing CI pipeline?** Run `release_audit.py` after your HTML build. Archive the JSON report or use a reviewed baseline to gate new regressions.
+
+**Where does the HTML go?** A loopback server processes it on your computer. The hosted demo uses synthetic pages and has no upload control.
 
 ## Development
 
 ```sh
 python -m unittest discover -s tests -v
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+python tests/browser_smoke.py
+python benchmark.py
 ```
 
-See [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md). Maintained by [Saadat Mustafa (Zari Khan)](https://github.com/msaadatmustafa-tech).
+See [architecture and alternatives](docs/ARCHITECTURE.md), [benchmark methodology and results](docs/BENCHMARKS.md), [contribution guidelines](CONTRIBUTING.md), and the [security policy](SECURITY.md).
+
+Maintained by [Saadat Mustafa (Zari Khan)](https://github.com/msaadatmustafa-tech).
